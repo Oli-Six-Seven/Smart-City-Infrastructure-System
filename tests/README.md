@@ -52,5 +52,6 @@ When the file runs out of lines, the program prints `[Input ended. Closing the p
 | `tc28_full_array.txt` | Fill the road list to 50 records, then try one more |
 | `tc29_eof_mid_menu.txt` | Input ends inside a sub-menu; the program closes safely |
 | `tc30_zero_negative_id.txt` | IDs of 0 and below are refused |
+| `tc31_empty_requests.txt` | Update and Delete on an empty request list are refused |
 
 The expected and actual results for each case are in [../docs/Test_Report.pdf](../docs/Test_Report.pdf).

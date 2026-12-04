@@ -137,6 +137,11 @@ void viewRequests(ServiceRequest requests[], int count) {
 
 // Updates an existing service request in both the array and the linked list.
 void updateRequest(ServiceRequest requests[], int count, RequestNode* requestHead) {
+    if (count == 0) {
+        cout << "No records found.\n";
+        return;
+    }
+
     int id = readPositiveInt("Enter Request ID to update: ");
     if (inputEnded()) {
         return;
@@ -184,6 +189,11 @@ void updateRequest(ServiceRequest requests[], int count, RequestNode* requestHea
 
 // Deletes a service request from both the array and the linked list.
 void deleteRequest(ServiceRequest requests[], int& count, RequestNode*& requestHead) {
+    if (count == 0) {
+        cout << "No records found.\n";
+        return;
+    }
+
     int id = readPositiveInt("Enter Request ID to delete: ");
     if (inputEnded()) {
         return;

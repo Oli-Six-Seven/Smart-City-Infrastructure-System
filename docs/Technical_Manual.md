@@ -49,7 +49,7 @@ The codebase uses only standard C++17 features taught in the course: fixed array
 2. **Apply core data structures cleanly for their strengths.** Store up to 50 records per module in fixed-size arrays of structs (`MAX_RECORDS = 50`), mirror request history in a singly linked list (`RequestNode`), analyze road traffic levels in a dynamic array (`new int[roadCount]`), and model four city zones in a 4x4 2D matrix (`MATRIX_SIZE = 4`).
 3. **Demonstrate searching, sorting, and matrix operations without built-in shortcuts.** Implement linear search, binary search, Bubble Sort, Selection Sort, Insertion Sort, and 4x4 matrix multiplication from scratch so each step and Big-O cost can be traced by hand.
 4. **Prevent bad input and memory leaks.** Route every user prompt through shared validation helpers in `common.cpp`, release every heap allocation with `delete` or `delete[]` followed by `nullptr`, and free the linked list before exiting.
-5. **Organize the project for team maintenance and defense.** Separate struct contracts (`include/`) from module implementations (`src/`), verify behavior with 30 scripted tests (`tests/`), and document the system clearly.
+5. **Organize the project for team maintenance and defense.** Separate struct contracts (`include/`) from module implementations (`src/`), verify behavior with 31 scripted tests (`tests/`), and document the system clearly.
 
 ---
 
@@ -273,7 +273,7 @@ In the table below, `n` is the number of records in a module array (`n <= 50`), 
 | Binary Search (by ID, sorted array) | Divide-and-conquer (`binarySearchRoadById`) | `O(log n)` | `O(1)` (`O(n)` if temporary copy + sort runs first) |
 | Sort by ID | Bubble Sort with `swapped` flag (`bubbleSortById`) | `O(n^2)` worst/avg, `O(n)` best | `O(1)` |
 | Sort by Name | Selection Sort (`selectionSortByName`) | `O(n^2)` | `O(1)` |
-| Sort by Status (Condition) | Insertion Sort (`insertionSortByCondition`) | `O(n^2)` worst/avg, `O(n)` best | `O(1)` |
+| Sort by Condition | Insertion Sort (`insertionSortByCondition`) | `O(n^2)` worst/avg, `O(n)` best | `O(1)` |
 | Dynamic traffic analysis | `new int[n]` copy + pointer loop + `delete[]` | `O(n)` | `O(n)` |
 | Linked list append / update / delete / free | Head-to-tail pointer walk (`RequestNode`) | `O(n)` | `O(1)` per operation (`O(n)` total list) |
 | Matrix display / Most connected zone | Nested `m x m` loops (`displayMatrix`, `findMostConnectedZone`) | `O(m^2)` | `O(1)` |
@@ -287,13 +287,13 @@ Our three sorts (`bubbleSortById`, `selectionSortByName`, and `insertionSortByCo
 
 ## 8. Testing
 
-Testing is automated through 30 scripted input files stored in `tests/` (`tc01_add_road.txt` through `tc30_zero_negative_id.txt`). Each script is run from PowerShell by piping its lines into the compiled executable:
+Testing is automated through 31 scripted input files stored in `tests/` (`tc01_add_road.txt` through `tc31_empty_requests.txt`). Each script is run from PowerShell by piping its lines into the compiled executable:
 
 ```powershell
 Get-Content tests\tc01_add_road.txt | .\smart_city.exe
 ```
 
-These 30 scripts cover CRUD across all five modules, duplicate ID checks, missing IDs, empty-list guards, full-array bounds (`50` records), linear and binary search, all three sorts, 4x4 matrix updates and two-step routes, statistics on empty and populated arrays, linked-list deletion at head/tail/only-node, System Info pointer output, invalid letters/mixed input (`1abc`), zero/negative IDs, and mid-menu EOF exit. For full input/output tables, edge-case coverage, and individual verdicts, see `docs/Test_Report.pdf`.
+These 31 scripts cover CRUD across all five modules, duplicate ID checks, missing IDs, empty-list guards, full-array bounds (`50` records), linear and binary search, all three sorts, 4x4 matrix updates and two-step routes, statistics on empty and populated arrays, linked-list deletion at head/tail/only-node, System Info pointer output, invalid letters/mixed input (`1abc`), zero/negative IDs, and mid-menu EOF exit. For full input/output tables, edge-case coverage, and individual verdicts, see `docs/Test_Report.pdf`.
 
 Below are the four core demonstration cases from the project specification:
 
@@ -332,7 +332,7 @@ During integration and peer code audit of the group's first drafts, six major pr
 
 ## 10. Conclusion
 
-Building the Smart City Infrastructure System showed the group how individual data structures fit together inside one working program. Fixed arrays of structs made indexed lookups, sorting, and tabular reports fast and clear. Pointers and `new[]`/`delete[]` let us analyze traffic levels at runtime without wasting unused memory and forced us to pair every allocation with `delete` or `delete[]` and `nullptr`. Maintaining `RequestNode` beside `ServiceRequest requests[]` gave us hands-on practice keeping two structures consistent across adds, updates, deletes, and program shutdown. Finally, organizing the codebase into `include/` headers and `src/` modules, auditing each other's drafts, and running 30 scripted tests taught us how shared contracts, strict input validation, and clear Big-O tradeoffs turn separate student snippets into a reliable console application.
+Building the Smart City Infrastructure System showed the group how individual data structures fit together inside one working program. Fixed arrays of structs made indexed lookups, sorting, and tabular reports fast and clear. Pointers and `new[]`/`delete[]` let us analyze traffic levels at runtime without wasting unused memory and forced us to pair every allocation with `delete` or `delete[]` and `nullptr`. Maintaining `RequestNode` beside `ServiceRequest requests[]` gave us hands-on practice keeping two structures consistent across adds, updates, deletes, and program shutdown. Finally, organizing the codebase into `include/` headers and `src/` modules, auditing each other's drafts, and running 31 scripted tests taught us how shared contracts, strict input validation, and clear Big-O tradeoffs turn separate student snippets into a reliable console application.
 
 ---
 

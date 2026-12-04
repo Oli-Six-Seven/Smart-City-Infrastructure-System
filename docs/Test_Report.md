@@ -8,7 +8,7 @@ Data Structures - Milestone 3 Final Project
 - Build: the command in `README.md`, with `-Wall -Wextra`. Result: zero errors and zero warnings.
 - Each test case has an input script in `tests/` (one answer per line). The script is piped into the program, for example `Get-Content tests\tc01_add_road.txt | .\smart_city.exe`.
 - Every run starts from the same sample data: roads 103, 101, 104, 102 (in that order), facilities 201-203, emergency units 301-303, utilities 401-403 and service requests 501-503.
-- The Actual column below was copied from the real program output of each run. All 30 runs ended normally (exit code 0).
+- The Actual column below was copied from the real program output of each run. All 31 runs ended normally (exit code 0).
 
 ## Summary
 
@@ -19,8 +19,8 @@ Data Structures - Milestone 3 Final Project
 | Linked list | 4 | 4 | 0 |
 | Search and sort | 5 | 5 | 0 |
 | Statistics, matrix and pointers | 6 | 6 | 0 |
-| Edge cases | 8 | 8 | 0 |
-| **Total** | **38** | **38** | **0** |
+| Edge cases | 9 | 9 | 0 |
+| **Total** | **39** | **39** | **0** |
 
 Some scripts cover more than one case (for example `tc07` checks search, update and delete with an unknown ID), so there are more cases than scripts.
 
@@ -56,7 +56,7 @@ Some scripts cover more than one case (for example `tc07` checks search, update 
 | 16 | Delete first node | Delete request 501 (`tc13`) | Head moves to 502 | History shows nodes 502, 503. `Total nodes in list: 2` | PASS |
 | 17 | Delete last node | Delete request 503 (`tc14`) | List ends at 502 | History shows nodes 501, 502 | PASS |
 | 18 | Append node | Add request 504 (`tc11`) | New node at the tail | History shows 501, 502, 503, 504 with a memory address for each node | PASS |
-| 19 | Free on exit | Choose `[0] Exit` in any test | All nodes freed, normal exit | `Goodbye!` printed, exit code 0 in all 30 runs | PASS |
+| 19 | Free on exit | Choose `[0] Exit` in any test | All nodes freed, normal exit | `Goodbye!` printed, exit code 0 in all 31 runs | PASS |
 
 ## 4. Search and sort
 
@@ -91,10 +91,11 @@ Some scripts cover more than one case (for example `tc07` checks search, update 
 | 36 | Letters and mixed input | `abc`, `1abc` at the menu (`tc27`) | Refused, menu shown again | `Invalid input. Please enter a whole number.` (no infinite loop) | PASS |
 | 37 | Blank and out of range | Blank name, menu `99` and `-1`, traffic `9` and `x` (`tc27`) | Each one refused with its own message | `This field cannot be blank.`, `from 0 to 8.`, `from 1 to 5.`, `whole number.`; road 107 then added | PASS |
 | 38 | Input ends mid-menu | Script stops while adding road 108 (`tc29`) | Program closes safely, no endless loop | `[Input ended. Closing the program safely.]`, then the menus close and `Goodbye!` | PASS |
+| 39 | Empty request list | Delete requests 501, 502 and 503, then Update and Delete (`tc31`) | Refused before asking for an ID | 3 x `Record deleted successfully.`, then 2 x `No records found.`; history shows `The request history list is empty.` | PASS |
 
 ## Result
 
-All 38 cases passed on the final build. No case failed, so no fixes were needed after this run. During development, the tests found one label mismatch (the Insertion Sort option said "Status" while it sorts by condition). It was fixed before this run.
+All 39 cases passed on the final build. No case failed in this run. During development, the tests found one label mismatch (the Insertion Sort option said "Status" while it sorts by condition). It was fixed before this run.
 
 ## Limits
 
