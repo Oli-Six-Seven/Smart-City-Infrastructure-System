@@ -8,6 +8,7 @@
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#download)
 [![Release](https://img.shields.io/github/v/release/Oli-Six-Seven/Smart-City-Infrastructure-System?style=for-the-badge&color=2ea44f)](https://github.com/Oli-Six-Seven/Smart-City-Infrastructure-System/releases/latest)
 [![Tests](https://img.shields.io/badge/tests-39%20passing-brightgreen?style=for-the-badge)](docs/Test_Report.pdf)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow?style=for-the-badge)](LICENSE)
 
 ![No STL containers](https://img.shields.io/badge/STL%20containers-none-orange?style=flat-square)
 ![Data Structures](https://img.shields.io/badge/course-Data%20Structures-8A2BE2?style=flat-square)
@@ -42,6 +43,7 @@ The program was built for the Data Structures final project (Milestone 3). It sh
 - [Folder map](#folder-map)
 - [Documents](#documents)
 - [Limits](#limits)
+- [License](#license)
 - [References](#references)
 
 ## Download
@@ -83,11 +85,11 @@ The `.exe` is built with static linking, so it runs on Windows 10 or 11 without 
 | Role | Member | Main files |
 |---|---|---|
 | Member 1: Project Leader / System Integration | Betita, Marry Jean M. | `main.cpp`, `common.h`, `common.cpp` |
-| Member 2: Data Management Developer | Member 2 (name to follow) | `roads.cpp`, `facilities.cpp`, `emergency.cpp`, `utilities.cpp`, `requests.cpp` |
+| Member 2: Data Management Developer | Castillo, Arianne | `roads.cpp`, `facilities.cpp`, `emergency.cpp`, `utilities.cpp`, `requests.cpp` |
 | Member 3: Algorithm Developer | Aboyme, Mylan Cristof P. | `search.cpp`, `sorting.cpp`, `algorithms.h` |
-| Member 4: Memory & Pointer Developer | Member 4 (name to follow) | `memory.cpp`, the request linked list |
+| Member 4: Memory & Pointer Developer | Beli, Jhon Rey B. | `memory.cpp`, the request linked list |
 | Member 5: Matrix & Analytics Developer | Malabanan, Justine Lyle | `matrix.cpp`, `statistics.cpp` |
-| Member 6: QA / Documentation / Technical Lead | Alvarez, Jerome Oliver | `tests/`, `docs/`, `screenshots/` |
+| Member 6: QA / Documentation / Technical Lead | Alvarez, Jerome Oliver | `tests/`, `docs/`, `screenshots/`, the GitHub repository and releases |
 
 Every member studied the whole program, since any member may be asked about any part during the defense.
 
@@ -206,6 +208,7 @@ All 11 screenshots are in [screenshots/](screenshots/).
 ```text
 Smart-City-Infrastructure-System/
 ├── README.md
+├── LICENSE
 ├── include/          headers: structs, constants and function declarations
 ├── src/              source code, one file per module
 ├── tests/            input scripts used for the Test Report
@@ -225,6 +228,10 @@ Smart-City-Infrastructure-System/
 - Each module holds at most 50 records.
 - Search and sort work on roads only, which is enough to show each algorithm.
 - The matrix has a fixed size of 4 zones.
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ## References
 

@@ -9,11 +9,11 @@
 | Role | Member | Main files |
 |---|---|---|
 | Member 1: Project Leader / System Integration | Betita, Marry Jean M. | `main.cpp`, `common.h`, `common.cpp` |
-| Member 2: Data Management Developer | Member 2 (name to follow) | `roads.cpp`, `facilities.cpp`, `emergency.cpp`, `utilities.cpp`, `requests.cpp` |
+| Member 2: Data Management Developer | Castillo, Arianne | `roads.cpp`, `facilities.cpp`, `emergency.cpp`, `utilities.cpp`, `requests.cpp` |
 | Member 3: Algorithm Developer | Aboyme, Mylan Cristof P. | `search.cpp`, `sorting.cpp`, `algorithms.h` |
-| Member 4: Memory & Pointer Developer | Member 4 (name to follow) | `memory.cpp`, the request linked list |
+| Member 4: Memory & Pointer Developer | Beli, Jhon Rey B. | `memory.cpp`, the request linked list |
 | Member 5: Matrix & Analytics Developer | Malabanan, Justine Lyle | `matrix.cpp`, `statistics.cpp` |
-| Member 6: QA / Documentation / Technical Lead | Alvarez, Jerome Oliver | `tests/`, `docs/`, `screenshots/` |
+| Member 6: QA / Documentation / Technical Lead | Alvarez, Jerome Oliver | `tests/`, `docs/`, `screenshots/`, the GitHub repository and releases |
 
 Every member studied the whole codebase so any member can explain any file during the oral defense.
 
