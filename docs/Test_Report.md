@@ -95,7 +95,7 @@ Some scripts cover more than one case (for example `tc07` checks search, update 
 
 ## Result
 
-All 39 cases passed on the final build. No case failed in this run. During development, the tests found one label mismatch (the Insertion Sort option said "Status" while it sorts by condition). It was fixed before this run.
+All 39 cases passed on the final build. No case failed in this run. Option `[5]` of the Search & Sort Center uses the label "Sort by Status" from the project overview. For roads, the status is the road condition (Good, Fair, Poor), and the output line says so.
 
 ## Limits
 

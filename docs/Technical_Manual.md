@@ -203,7 +203,7 @@ Linear search works whether the array is sorted or unsorted, which is why it is 
 Binary search looks up a `Road` by `id` in `[7] Search and Sort Records` -> `[2] Binary Search`. Because binary search only works when IDs are in ascending order, `runBinarySearchMenu` first calls `isSortedById(roads, roadCount)`.
 
 - If `roads` is already sorted by ID, `runBinarySearchMenu` searches `roads` directly.
-- If `roads` is **not** sorted by ID, `runBinarySearchMenu` prints a notice, copies all elements into a temporary array `Road temp[MAX_RECORDS]`, sorts `temp` with `bubbleSortById(temp, roadCount)`, and runs `binarySearchRoadById` on `temp`. This keeps the user's current Name or Condition display order intact while still giving accurate binary search results.
+- If `roads` is **not** sorted by ID, `runBinarySearchMenu` prints a notice, copies all elements into a temporary array `Road temp[MAX_RECORDS]`, sorts `temp` with `bubbleSortById(temp, roadCount)`, and runs `binarySearchRoadById` on `temp`. This keeps the user's current Name or Status display order intact while still giving accurate binary search results.
 
 - **Steps (`binarySearchRoadById`):**
   1. Set `low = 0` and `high = count - 1`.
@@ -236,7 +236,7 @@ Selected from `[7] Search and Sort Records` -> `[4] Sort by Name (Selection Sort
 
 ### 6.5 Insertion Sort by Condition (`insertionSortByCondition` and `conditionRank` in `src/sorting.cpp`)
 
-Selected from `[7] Search and Sort Records` -> `[5] Sort by Condition (Insertion Sort)`. A plain alphabetical sort on `condition` would put `"Fair"` before `"Good"` and `"Poor"`. To sort by road condition severity instead, `conditionRank` maps `"good"` to `1`, `"fair"` to `2`, `"poor"` to `3` (and any unknown text to `4`).
+Selected from `[7] Search and Sort Records` -> `[5] Sort by Status (Insertion Sort)`. A plain alphabetical sort on `condition` would put `"Fair"` before `"Good"` and `"Poor"`. To sort by road condition severity instead, `conditionRank` maps `"good"` to `1`, `"fair"` to `2`, `"poor"` to `3` (and any unknown text to `4`).
 
 - **Steps:**
   1. Start at `i = 1` (treating index `0` as a sorted prefix of length 1).

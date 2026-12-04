@@ -145,7 +145,7 @@ void searchAndSortCenter(Road roads[], int roadCount) {
         cout << "[2] Binary Search\n";
         cout << "[3] Sort by ID (Bubble Sort)\n";
         cout << "[4] Sort by Name (Selection Sort)\n";
-        cout << "[5] Sort by Condition (Insertion Sort)\n";
+        cout << "[5] Sort by Status (Insertion Sort)\n";
         cout << "[0] Back\n";
         choice = readIntInRange("Enter your choice: ", 0, 5);
 
@@ -173,7 +173,7 @@ void searchAndSortCenter(Road roads[], int roadCount) {
                 break;
             case 5:
                 insertionSortByCondition(roads, roadCount);
-                cout << "Roads sorted by Condition using Insertion Sort.\n";
+                cout << "Roads sorted by Status (road condition) using Insertion Sort.\n";
                 viewRoads(roads, roadCount);
                 break;
             case 0:

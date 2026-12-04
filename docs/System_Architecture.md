@@ -242,7 +242,7 @@ Enter your choice:
 [2] Binary Search
 [3] Sort by ID (Bubble Sort)
 [4] Sort by Name (Selection Sort)
-[5] Sort by Condition (Insertion Sort)
+[5] Sort by Status (Insertion Sort)
 [0] Back
 Enter your choice:
 ```
