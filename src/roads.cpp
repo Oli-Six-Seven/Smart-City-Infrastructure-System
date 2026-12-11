@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Linear scan so unsorted road records can still be looked up by ID.
 int findRoadById(Road roads[], int count, int id) {
     for (int i = 0; i < count; i++) {
         if (roads[i].id == id) {
@@ -16,7 +15,6 @@ int findRoadById(Road roads[], int count, int id) {
     return -1;
 }
 
-// Repeats until the user enters an ID that is not yet in the array.
 int readUniqueRoadId(Road roads[], int count) {
     while (true) {
         int id = readPositiveInt("Enter Road ID: ");
@@ -30,7 +28,6 @@ int readUniqueRoadId(Road roads[], int count) {
     }
 }
 
-// Shifts records left so there is no empty gap after removing one item.
 void deleteRoadAt(Road roads[], int& count, int index) {
     if (index < 0 || index >= count) {
         return;
@@ -41,7 +38,6 @@ void deleteRoadAt(Road roads[], int& count, int index) {
     count--;
 }
 
-// Shows struct access through a pointer using the -> operator.
 void printRoadByPointer(const Road* roadPtr) {
     if (roadPtr == nullptr) {
         return;
@@ -54,7 +50,6 @@ void printRoadByPointer(const Road* roadPtr) {
     cout << "  Condition    : " << roadPtr->condition << "\n";
 }
 
-// Adds a new road only when space remains and all inputs are valid.
 void addRoad(Road roads[], int& count) {
     if (count >= MAX_RECORDS) {
         cout << "The list is full (50 records). Cannot add more.\n";
@@ -84,7 +79,6 @@ void addRoad(Road roads[], int& count) {
     cout << "Record added successfully.\n";
 }
 
-// Displays all roads in a fixed-width table under 100 columns wide.
 void viewRoads(Road roads[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -109,7 +103,6 @@ void viewRoads(Road roads[], int count) {
     }
 }
 
-// Keeps the original ID while replacing every other field on a match.
 void updateRoad(Road roads[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -147,7 +140,6 @@ void updateRoad(Road roads[], int count) {
     cout << "Record updated successfully.\n";
 }
 
-// Finds a road by ID and removes it using the shift-left helper.
 void deleteRoad(Road roads[], int& count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -169,7 +161,6 @@ void deleteRoad(Road roads[], int& count) {
     cout << "Record deleted successfully.\n";
 }
 
-// Looks up a road by ID and prints it via pointer access.
 void searchRoad(Road roads[], int count) {
     int id = readPositiveInt("Enter Road ID to search: ");
     if (inputEnded()) {
@@ -185,7 +176,6 @@ void searchRoad(Road roads[], int count) {
     printRoadByPointer(&roads[index]);
 }
 
-// Sub-menu loop for Road and Transportation Management.
 void roadManagement(Road roads[], int& roadCount) {
     int choice;
     do {
