@@ -5,7 +5,6 @@
 
 using namespace std;
 
-// Allocates a new node on the heap and links it at the tail of the list.
 void appendRequestNode(RequestNode*& head, const ServiceRequest& req) {
     RequestNode* newNode = new RequestNode(req);
 
@@ -21,7 +20,6 @@ void appendRequestNode(RequestNode*& head, const ServiceRequest& req) {
     current->next = newNode;
 }
 
-// Walks the linked list and updates the node matching id, returning true if found.
 bool updateRequestNode(RequestNode* head, int id, const ServiceRequest& updated) {
     RequestNode* current = head;
     while (current != nullptr) {
@@ -34,13 +32,11 @@ bool updateRequestNode(RequestNode* head, int id, const ServiceRequest& updated)
     return false;
 }
 
-// Unlinks and deletes the node with matching id, handling empty, head, middle, and tail cases.
 bool deleteRequestNodeById(RequestNode*& head, int id) {
     if (head == nullptr) {
         return false;
     }
 
-    // Special case when the first node matches because head itself must advance.
     if (head->data.id == id) {
         RequestNode* temp = head;
         head = head->next;
@@ -58,7 +54,6 @@ bool deleteRequestNodeById(RequestNode*& head, int id) {
         return false;
     }
 
-    // Bypass the target node first so the rest of the list stays connected before freeing.
     RequestNode* temp = current->next;
     current->next = temp->next;
     delete temp;
@@ -66,7 +61,6 @@ bool deleteRequestNodeById(RequestNode*& head, int id) {
     return true;
 }
 
-// Prints every node in the linked list along with its memory address for defense walkthroughs.
 void displayRequestList(RequestNode* head) {
     if (head == nullptr) {
         cout << "The request history list is empty.\n";
@@ -97,7 +91,6 @@ void displayRequestList(RequestNode* head) {
     cout << "Total nodes in list: " << nodeCount << "\n";
 }
 
-// Frees every node in the linked list and leaves head as nullptr to prevent memory leaks.
 void freeRequestList(RequestNode*& head) {
     while (head != nullptr) {
         RequestNode* temp = head;
@@ -107,19 +100,15 @@ void freeRequestList(RequestNode*& head) {
     }
 }
 
-// Computes average and maximum traffic using a dynamically allocated array and pointer arithmetic.
 void analyzeTrafficDynamic(Road roads[], int roadCount, double& avgTraffic, int& maxTraffic) {
-    // Guard against zero or negative count so we never divide by zero or call new int[0].
     if (roadCount <= 0) {
         avgTraffic = 0.0;
         maxTraffic = 0;
         return;
     }
 
-    // Allocate an exact-size dynamic array on the heap for current road traffic levels.
     int *trafficData = new int[roadCount];
 
-    // Copy traffic values using pointer arithmetic instead of bracket indexing.
     for (int i = 0; i < roadCount; i++) {
         *(trafficData + i) = roads[i].trafficLevel;
     }
@@ -136,12 +125,10 @@ void analyzeTrafficDynamic(Road roads[], int roadCount, double& avgTraffic, int&
 
     avgTraffic = static_cast<double>(sum) / roadCount;
 
-    // Release heap memory immediately and clear the pointer so it does not dangle.
     delete[] trafficData;
     trafficData = nullptr;
 }
 
-// Demonstrates pointer addresses, dereferencing, and indirect modification (Address Detective).
 void runPointerDemo() {
     int activeModules = 5;
     int *ptr = &activeModules;
@@ -152,14 +139,12 @@ void runPointerDemo() {
     cout << "Address stored in ptr         : " << ptr << "\n";
     cout << "Value read through *ptr       : " << *ptr << "\n";
 
-    // Modify the original variable indirectly through the dereferenced pointer.
     *ptr = 8;
     cout << "After setting *ptr = 8:\n";
     cout << "activeModules is now          : " << activeModules << "\n";
     cout << "Explanation: ptr holds the address of activeModules, so writing *ptr updates activeModules directly.\n";
 }
 
-// Displays project metadata, module data structures, system limits, and the pointer demo.
 void systemInformation() {
     cout << "\n===== SYSTEM INFORMATION =====\n";
     cout << "Project : Smart City Infrastructure System\n";
