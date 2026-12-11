@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Linear scan so unsorted unit records can still be looked up by ID.
 int findUnitById(EmergencyUnit units[], int count, int id) {
     for (int i = 0; i < count; i++) {
         if (units[i].id == id) {
@@ -16,7 +15,6 @@ int findUnitById(EmergencyUnit units[], int count, int id) {
     return -1;
 }
 
-// Repeats until the user enters an ID that is not yet in the array.
 int readUniqueUnitId(EmergencyUnit units[], int count) {
     while (true) {
         int id = readPositiveInt("Enter Emergency Unit ID: ");
@@ -30,7 +28,6 @@ int readUniqueUnitId(EmergencyUnit units[], int count) {
     }
 }
 
-// Shifts records left so there is no empty gap after removing one item.
 void deleteUnitAt(EmergencyUnit units[], int& count, int index) {
     if (index < 0 || index >= count) {
         return;
@@ -41,7 +38,6 @@ void deleteUnitAt(EmergencyUnit units[], int& count, int index) {
     count--;
 }
 
-// Prints one emergency unit record vertically for update and search views.
 void printUnitRecord(const EmergencyUnit& unit) {
     cout << "\nEmergency Unit Details:\n";
     cout << "  ID             : " << unit.id << "\n";
@@ -51,7 +47,6 @@ void printUnitRecord(const EmergencyUnit& unit) {
     cout << "  Response Status: " << unit.responseStatus << "\n";
 }
 
-// Adds a new emergency unit only when space remains and all inputs are valid.
 void addUnit(EmergencyUnit units[], int& count) {
     if (count >= MAX_RECORDS) {
         cout << "The list is full (50 records). Cannot add more.\n";
@@ -84,7 +79,6 @@ void addUnit(EmergencyUnit units[], int& count) {
     cout << "Record added successfully.\n";
 }
 
-// Displays all emergency units in a fixed-width table under 100 columns wide.
 void viewUnits(EmergencyUnit units[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -108,7 +102,6 @@ void viewUnits(EmergencyUnit units[], int count) {
     }
 }
 
-// Keeps the original ID while replacing every other field on a match.
 void updateUnit(EmergencyUnit units[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -149,7 +142,6 @@ void updateUnit(EmergencyUnit units[], int count) {
     cout << "Record updated successfully.\n";
 }
 
-// Finds an emergency unit by ID and removes it using the shift-left helper.
 void deleteUnit(EmergencyUnit units[], int& count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -171,7 +163,6 @@ void deleteUnit(EmergencyUnit units[], int& count) {
     cout << "Record deleted successfully.\n";
 }
 
-// Looks up an emergency unit by ID and displays its details.
 void searchUnit(EmergencyUnit units[], int count) {
     int id = readPositiveInt("Enter Emergency Unit ID to search: ");
     if (inputEnded()) {
@@ -187,7 +178,6 @@ void searchUnit(EmergencyUnit units[], int count) {
     printUnitRecord(units[index]);
 }
 
-// Sub-menu loop for Emergency Service Management.
 void emergencyManagement(EmergencyUnit units[], int& unitCount) {
     int choice;
     do {
