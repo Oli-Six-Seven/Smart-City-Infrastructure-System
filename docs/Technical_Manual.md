@@ -1,8 +1,6 @@
 # Smart City Infrastructure System - Technical Manual
+Data Structures - Final Project    
 
-**Course:** Data Structures - Milestone 3 Final Project  
-**Instructor:** Sir Ebedo  
-**Language / Standard:** C++17 (`g++ -std=c++17 -Wall -Wextra`)  
 
 ## Group Members and Roles
 
@@ -14,8 +12,6 @@
 | Member 4: Memory & Pointer Developer | Beli, Jhon Rey B. | `memory.cpp`, the request linked list |
 | Member 5: Matrix & Analytics Developer | Malabanan, Justine Lyle | `matrix.cpp`, `statistics.cpp` |
 | Member 6: QA / Documentation / Technical Lead | Alvarez, Jerome Oliver | `tests/`, `docs/`, `screenshots/`, the GitHub repository and releases |
-
-Every member studied the whole codebase so any member can explain any file during the oral defense.
 
 ---
 
