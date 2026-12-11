@@ -5,14 +5,12 @@
 
 using namespace std;
 
-// Swaps two Road structs manually using a temporary Road variable.
 void swapRoads(Road& first, Road& second) {
     Road temp = first;
     first = second;
     second = temp;
 }
 
-// Sorts roads by ID ascending and exits early if a pass makes no swaps.
 void bubbleSortById(Road roads[], int count) {
     for (int i = 0; i < count - 1; i++) {
         bool swapped = false;
@@ -28,7 +26,6 @@ void bubbleSortById(Road roads[], int count) {
     }
 }
 
-// Picks the alphabetically smallest road name on each pass for A-Z order.
 void selectionSortByName(Road roads[], int count) {
     for (int i = 0; i < count - 1; i++) {
         int minIndex = i;
@@ -43,7 +40,6 @@ void selectionSortByName(Road roads[], int count) {
     }
 }
 
-// Maps road condition text to a numeric severity rank so Good comes before Fair and Poor.
 static int conditionRank(const string& condition) {
     string lowerCondition = toLowerStr(condition);
     if (lowerCondition == "good") {
@@ -58,7 +54,6 @@ static int conditionRank(const string& condition) {
     return 4;
 }
 
-// Inserts each road into the sorted prefix ordered by severity: Good, Fair, Poor.
 void insertionSortByCondition(Road roads[], int count) {
     for (int i = 1; i < count; i++) {
         Road key = roads[i];
@@ -72,7 +67,6 @@ void insertionSortByCondition(Road roads[], int count) {
     }
 }
 
-// Handles linear search by ID or name and prints the matching road or a not-found notice.
 static void runLinearSearchMenu(Road roads[], int roadCount) {
     cout << "[1] Search by ID\n";
     cout << "[2] Search by Name\n";
@@ -103,7 +97,6 @@ static void runLinearSearchMenu(Road roads[], int roadCount) {
     }
 }
 
-// Searches by ID using binary search, sorting a temporary copy if the array is unsorted.
 static void runBinarySearchMenu(Road roads[], int roadCount) {
     int targetId = readPositiveInt("Enter Road ID to search: ");
     if (inputEnded()) {
@@ -120,7 +113,6 @@ static void runBinarySearchMenu(Road roads[], int roadCount) {
         return;
     }
 
-    // Copy to a temporary array so binary search stays valid without altering display order.
     cout << "Roads are not sorted by ID. Sorting a temporary copy by ID for Binary Search (display order unchanged)...\n";
     Road temp[MAX_RECORDS];
     for (int i = 0; i < roadCount; i++) {
@@ -136,7 +128,6 @@ static void runBinarySearchMenu(Road roads[], int roadCount) {
     }
 }
 
-// Menu for searching and sorting the roads array.
 void searchAndSortCenter(Road roads[], int roadCount) {
     int choice;
     do {
