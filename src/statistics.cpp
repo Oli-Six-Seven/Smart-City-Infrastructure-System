@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Computes city-wide counts with loops and runs dynamic traffic analysis.
 void showStatisticsReport(
     Road roads[], int roadCount,
     Facility facilities[], int facilityCount,
@@ -83,7 +82,6 @@ void showStatisticsReport(
     cout << left << setw(32) << "Resolved Requests:" << resolvedRequests << "\n";
     cout << "----------------------------------------\n";
 
-    // Average and maximum traffic are calculated via dynamic allocation in memory.cpp.
     double avgTraffic = 0.0;
     int maxTraffic = 0;
     analyzeTrafficDynamic(roads, roadCount, avgTraffic, maxTraffic);
@@ -98,7 +96,6 @@ void showStatisticsReport(
     }
 }
 
-// Sub-menu for city statistics and the zone connectivity matrix.
 void cityStatistics(
     Road roads[], int roadCount,
     Facility facilities[], int facilityCount,
