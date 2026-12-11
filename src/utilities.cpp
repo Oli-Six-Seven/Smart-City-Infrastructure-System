@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Linear scan so unsorted utility records can still be looked up by ID.
 int findUtilityById(Utility utilities[], int count, int id) {
     for (int i = 0; i < count; i++) {
         if (utilities[i].id == id) {
@@ -16,7 +15,6 @@ int findUtilityById(Utility utilities[], int count, int id) {
     return -1;
 }
 
-// Repeats until the user enters an ID that is not yet in the array.
 int readUniqueUtilityId(Utility utilities[], int count) {
     while (true) {
         int id = readPositiveInt("Enter Utility ID: ");
@@ -30,7 +28,6 @@ int readUniqueUtilityId(Utility utilities[], int count) {
     }
 }
 
-// Shifts records left so there is no empty gap after removing one item.
 void deleteUtilityAt(Utility utilities[], int& count, int index) {
     if (index < 0 || index >= count) {
         return;
@@ -41,7 +38,6 @@ void deleteUtilityAt(Utility utilities[], int& count, int index) {
     count--;
 }
 
-// Prints one utility record vertically for update and search views.
 void printUtilityRecord(const Utility& utility) {
     cout << "\nUtility Details:\n";
     cout << "  ID         : " << utility.id << "\n";
@@ -51,7 +47,6 @@ void printUtilityRecord(const Utility& utility) {
     cout << "  Usage Level: " << utility.usageLevel << "/5\n";
 }
 
-// Adds a new utility only when space remains and all inputs are valid.
 void addUtility(Utility utilities[], int& count) {
     if (count >= MAX_RECORDS) {
         cout << "The list is full (50 records). Cannot add more.\n";
@@ -81,7 +76,6 @@ void addUtility(Utility utilities[], int& count) {
     cout << "Record added successfully.\n";
 }
 
-// Displays all utilities in a fixed-width table under 100 columns wide.
 void viewUtilities(Utility utilities[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -106,7 +100,6 @@ void viewUtilities(Utility utilities[], int count) {
     }
 }
 
-// Keeps the original ID while replacing every other field on a match.
 void updateUtility(Utility utilities[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -144,7 +137,6 @@ void updateUtility(Utility utilities[], int count) {
     cout << "Record updated successfully.\n";
 }
 
-// Finds a utility by ID and removes it using the shift-left helper.
 void deleteUtility(Utility utilities[], int& count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -166,7 +158,6 @@ void deleteUtility(Utility utilities[], int& count) {
     cout << "Record deleted successfully.\n";
 }
 
-// Looks up a utility by ID and displays its details.
 void searchUtility(Utility utilities[], int count) {
     int id = readPositiveInt("Enter Utility ID to search: ");
     if (inputEnded()) {
@@ -182,7 +173,6 @@ void searchUtility(Utility utilities[], int count) {
     printUtilityRecord(utilities[index]);
 }
 
-// Sub-menu loop for Utility Monitoring.
 void utilityMonitoring(Utility utilities[], int& utilityCount) {
     int choice;
     do {
