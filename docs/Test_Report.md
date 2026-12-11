@@ -1,6 +1,6 @@
 # Smart City Infrastructure System: Test Report
 
-Data Structures - Milestone 3 Final Project
+Data Structure - Final Project
 
 ## How the tests were run
 
