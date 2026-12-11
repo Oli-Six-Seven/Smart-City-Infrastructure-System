@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Converts numeric priority (1-3) into a readable label for tables and search output.
 string priorityToText(int priority) {
     if (priority == 1) {
         return "Low";
@@ -20,7 +19,6 @@ string priorityToText(int priority) {
     return "Unknown";
 }
 
-// Finds the array index of a request by its ID, or returns -1 if not found.
 int findRequestById(ServiceRequest requests[], int count, int id) {
     for (int i = 0; i < count; i++) {
         if (requests[i].id == id) {
@@ -30,7 +28,6 @@ int findRequestById(ServiceRequest requests[], int count, int id) {
     return -1;
 }
 
-// Keeps asking for a positive ID until a unique one is entered or input ends.
 int readUniqueRequestId(ServiceRequest requests[], int count) {
     while (true) {
         int id = readPositiveInt("Enter Request ID: ");
@@ -44,7 +41,6 @@ int readUniqueRequestId(ServiceRequest requests[], int count) {
     }
 }
 
-// Removes one request by shifting later records left so no gap remains in the array.
 void deleteRequestAt(ServiceRequest requests[], int& count, int index) {
     if (index < 0 || index >= count) {
         return;
@@ -55,9 +51,7 @@ void deleteRequestAt(ServiceRequest requests[], int& count, int index) {
     count--;
 }
 
-// Adds a new service request to the array and appends a matching node to the linked list.
 void addRequest(ServiceRequest requests[], int& count, RequestNode*& requestHead) {
-    // Check capacity before prompting so the user does not type fields that cannot fit.
     if (count >= MAX_RECORDS) {
         cout << "The list is full (50 records). Cannot add more.\n";
         return;
@@ -102,12 +96,10 @@ void addRequest(ServiceRequest requests[], int& count, RequestNode*& requestHead
     requests[count] = newRequest;
     count++;
 
-    // Keep the linked list synchronized with the array store.
     appendRequestNode(requestHead, newRequest);
     cout << "Record added successfully.\n";
 }
 
-// Displays all service requests in a fixed-width table.
 void viewRequests(ServiceRequest requests[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -135,7 +127,6 @@ void viewRequests(ServiceRequest requests[], int count) {
     }
 }
 
-// Updates an existing service request in both the array and the linked list.
 void updateRequest(ServiceRequest requests[], int count, RequestNode* requestHead) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -182,12 +173,10 @@ void updateRequest(ServiceRequest requests[], int count, RequestNode* requestHea
     requests[index].priority = priority;
     requests[index].status = status;
 
-    // Mirror the updated values into the linked-list node with the same ID.
     updateRequestNode(requestHead, id, requests[index]);
     cout << "Record updated successfully.\n";
 }
 
-// Deletes a service request from both the array and the linked list.
 void deleteRequest(ServiceRequest requests[], int& count, RequestNode*& requestHead) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -210,7 +199,6 @@ void deleteRequest(ServiceRequest requests[], int& count, RequestNode*& requestH
     cout << "Record deleted successfully.\n";
 }
 
-// Searches for a service request by ID and prints its details.
 void searchRequest(ServiceRequest requests[], int count) {
     int id = readPositiveInt("Enter Request ID to search: ");
     if (inputEnded()) {
@@ -232,7 +220,6 @@ void searchRequest(ServiceRequest requests[], int count) {
     cout << "  Status    : " << requests[index].status << "\n";
 }
 
-// Runs the Citizen Service Requests sub-menu loop.
 void citizenServiceRequests(ServiceRequest requests[], int& requestCount, RequestNode*& requestHead) {
     int choice;
     do {
