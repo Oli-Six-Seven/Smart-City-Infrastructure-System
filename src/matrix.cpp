@@ -4,7 +4,6 @@
 
 using namespace std;
 
-// Prints the zone connectivity grid with Z1..Z4 headers and a legend.
 void displayMatrix(int connectivityMatrix[][MATRIX_SIZE], int size) {
     cout << "\n--- Zone Connectivity Matrix ---\n";
     cout << "    ";
@@ -23,7 +22,6 @@ void displayMatrix(int connectivityMatrix[][MATRIX_SIZE], int size) {
     cout << "1 = connected, 0 = not connected\n";
 }
 
-// Updates a two-way road connection between two distinct zones.
 void updateMatrixConnection(int connectivityMatrix[][MATRIX_SIZE], int size) {
     int zoneA = readIntInRange("Enter first zone (1-4): ", 1, size);
     if (inputEnded()) {
@@ -44,13 +42,11 @@ void updateMatrixConnection(int connectivityMatrix[][MATRIX_SIZE], int size) {
         return;
     }
 
-    // Roads go both ways, so both symmetric entries are updated together.
     connectivityMatrix[zoneA - 1][zoneB - 1] = status;
     connectivityMatrix[zoneB - 1][zoneA - 1] = status;
     cout << "Connection between Z" << zoneA << " and Z" << zoneB << " set to " << status << ".\n";
 }
 
-// Scans one zone's row to list every zone directly connected to it.
 void checkZoneConnections(int connectivityMatrix[][MATRIX_SIZE], int size) {
     int zone = readIntInRange("Enter zone to check (1-4): ", 1, size);
     if (inputEnded()) {
@@ -84,7 +80,6 @@ void checkZoneConnections(int connectivityMatrix[][MATRIX_SIZE], int size) {
     cout << " (Total: " << total << ")\n";
 }
 
-// Sums each row to find the zone(s) with the highest number of direct connections.
 void findMostConnectedZone(int connectivityMatrix[][MATRIX_SIZE], int size) {
     int rowTotals[MATRIX_SIZE];
     int maxConnections = 0;
@@ -119,7 +114,6 @@ void findMostConnectedZone(int connectivityMatrix[][MATRIX_SIZE], int size) {
     cout << "\n";
 }
 
-// Multiplies the connectivity matrix by itself to count two-step routes via one middle zone.
 void showTwoStepRoutes(const int matrix[MATRIX_SIZE][MATRIX_SIZE]) {
     int result[MATRIX_SIZE][MATRIX_SIZE];
 
@@ -149,7 +143,6 @@ void showTwoStepRoutes(const int matrix[MATRIX_SIZE][MATRIX_SIZE]) {
     cout << "Each number counts the routes from the row zone to the column zone that pass through exactly one middle zone.\n";
 }
 
-// Sub-menu for inspecting and updating the 4x4 city zone connectivity matrix.
 void matrixFeature(int connectivityMatrix[][MATRIX_SIZE], int size) {
     int choice;
     do {
