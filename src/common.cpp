@@ -5,15 +5,13 @@
 
 using namespace std;
 
-// Becomes true when the input stream ends (piped file finished or Ctrl+Z).
-// After that, every helper returns a safe value so the menus can exit.
+
 bool endOfInput = false;
 
 bool inputEnded() {
     return endOfInput;
 }
 
-// Removes spaces and tabs from both ends of the text.
 string trimText(const string& text) {
     int start = 0;
     int end = static_cast<int>(text.length()) - 1;
@@ -29,7 +27,6 @@ string trimText(const string& text) {
     return text.substr(start, end - start + 1);
 }
 
-// Reads one whole line. Returns false when there is no more input.
 bool readLine(string& line) {
     if (endOfInput || !getline(cin, line)) {
         if (!endOfInput) {
@@ -42,7 +39,6 @@ bool readLine(string& line) {
     return true;
 }
 
-// Checks that the text is a whole number, like "12" or "-5". "1abc" is not.
 bool isWholeNumber(const string& text) {
     if (text.empty() || text.length() > 9) {
         return false;
@@ -118,7 +114,6 @@ string readText(const string& prompt) {
     }
 }
 
-// Shows a numbered list and returns the text of the picked option.
 string selectOption(const string& title, const string options[], int optionCount) {
     cout << title << "\n";
     for (int i = 0; i < optionCount; i++) {
@@ -138,7 +133,6 @@ string toLowerStr(const string& text) {
     return result;
 }
 
-// Cuts long text so table columns made with setw stay aligned.
 string fitText(const string& text, int width) {
     if (static_cast<int>(text.length()) < width) {
         return text;
@@ -146,8 +140,6 @@ string fitText(const string& text, int width) {
     return text.substr(0, width - 4) + "...";
 }
 
-// Loads sample records so the demo does not need typing.
-// Roads are out of order on purpose, for the search and sort demos.
 void seedSampleData(
     Road roads[], int& roadCount,
     Facility facilities[], int& facilityCount,
@@ -183,12 +175,10 @@ void seedSampleData(
     requests[2] = {503, "Ana Reyes", "Water Leak", "Zone 1", 1, "Resolved"};
     requestCount = 3;
 
-    // The linked list mirrors the requests array.
     for (int i = 0; i < requestCount; i++) {
         appendRequestNode(requestHead, requests[i]);
     }
 
-    // Start with no links, then add Z1-Z2, Z1-Z3, Z2-Z3 and Z3-Z4 both ways.
     for (int i = 0; i < MATRIX_SIZE; i++) {
         for (int j = 0; j < MATRIX_SIZE; j++) {
             connectivityMatrix[i][j] = 0;
