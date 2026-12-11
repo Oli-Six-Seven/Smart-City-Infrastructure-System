@@ -11,7 +11,6 @@
 
 using namespace std;
 
-// Prints the main dashboard, same options and names as the project overview.
 void displayMainMenu() {
     cout << "\n=========================================\n";
     cout << "    SMART CITY INFRASTRUCTURE SYSTEM\n";
@@ -28,7 +27,6 @@ void displayMainMenu() {
 }
 
 int main() {
-    // Each module keeps its records in a fixed-size array plus a count.
     Road roads[MAX_RECORDS];
     Facility facilities[MAX_RECORDS];
     EmergencyUnit units[MAX_RECORDS];
@@ -40,7 +38,6 @@ int main() {
     int utilityCount = 0;
     int requestCount = 0;
 
-    // The request history linked list starts empty.
     RequestNode* requestHead = nullptr;
 
     int connectivityMatrix[MATRIX_SIZE][MATRIX_SIZE];
@@ -87,7 +84,6 @@ int main() {
         }
     } while (choice != 0);
 
-    // Free every linked list node before the program ends, so nothing leaks.
     freeRequestList(requestHead);
     return 0;
 }
