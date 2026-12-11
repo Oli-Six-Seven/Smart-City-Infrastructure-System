@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Linear scan so unsorted facility records can still be looked up by ID.
 int findFacilityById(Facility facilities[], int count, int id) {
     for (int i = 0; i < count; i++) {
         if (facilities[i].id == id) {
@@ -16,7 +15,6 @@ int findFacilityById(Facility facilities[], int count, int id) {
     return -1;
 }
 
-// Repeats until the user enters an ID that is not yet in the array.
 int readUniqueFacilityId(Facility facilities[], int count) {
     while (true) {
         int id = readPositiveInt("Enter Facility ID: ");
@@ -30,7 +28,6 @@ int readUniqueFacilityId(Facility facilities[], int count) {
     }
 }
 
-// Shifts records left so there is no empty gap after removing one item.
 void deleteFacilityAt(Facility facilities[], int& count, int index) {
     if (index < 0 || index >= count) {
         return;
@@ -41,7 +38,6 @@ void deleteFacilityAt(Facility facilities[], int& count, int index) {
     count--;
 }
 
-// Prints one facility record vertically for update and search views.
 void printFacilityRecord(const Facility& facility) {
     cout << "\nFacility Details:\n";
     cout << "  ID      : " << facility.id << "\n";
@@ -52,7 +48,6 @@ void printFacilityRecord(const Facility& facility) {
     cout << "  Status  : " << facility.status << "\n";
 }
 
-// Adds a new facility only when space remains and all inputs are valid.
 void addFacility(Facility facilities[], int& count) {
     if (count >= MAX_RECORDS) {
         cout << "The list is full (50 records). Cannot add more.\n";
@@ -83,7 +78,6 @@ void addFacility(Facility facilities[], int& count) {
     cout << "Record added successfully.\n";
 }
 
-// Displays all facilities in a fixed-width table under 100 columns wide.
 void viewFacilities(Facility facilities[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -109,7 +103,6 @@ void viewFacilities(Facility facilities[], int count) {
     }
 }
 
-// Keeps the original ID while replacing every other field on a match.
 void updateFacility(Facility facilities[], int count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -148,7 +141,6 @@ void updateFacility(Facility facilities[], int count) {
     cout << "Record updated successfully.\n";
 }
 
-// Finds a facility by ID and removes it using the shift-left helper.
 void deleteFacility(Facility facilities[], int& count) {
     if (count == 0) {
         cout << "No records found.\n";
@@ -170,7 +162,6 @@ void deleteFacility(Facility facilities[], int& count) {
     cout << "Record deleted successfully.\n";
 }
 
-// Looks up a facility by ID and displays its details.
 void searchFacility(Facility facilities[], int count) {
     int id = readPositiveInt("Enter Facility ID to search: ");
     if (inputEnded()) {
@@ -186,7 +177,6 @@ void searchFacility(Facility facilities[], int count) {
     printFacilityRecord(facilities[index]);
 }
 
-// Sub-menu loop for Public Facility Management.
 void facilityManagement(Facility facilities[], int& facilityCount) {
     int choice;
     do {
